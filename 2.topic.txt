@@ -1,0 +1,20 @@
+
+************* Создание топика *************
+docker compose exec kafka-1 kafka-topics --create \
+--topic topic-yandex1 \
+--partitions 3 \
+--replication-factor 2 \
+--bootstrap-server kafka-1:29092
+
+
+************* Команда с информацией о отпике *************
+docker compose exec kafka-1 kafka-topics --describe \
+>    --topic topic-yandex1 \
+>    --bootstrap-server kafka-1:29092
+
+
+************* Вывод *************
+Topic: topic-yandex1    TopicId: 9jVVR1-nTKW6EoCyKGnKGA PartitionCount: 3       ReplicationFactor: 2    Configs:
+        Topic: topic-yandex1    Partition: 0    Leader: 1       Replicas: 1,2   Isr: 1,2
+        Topic: topic-yandex1    Partition: 1    Leader: 2       Replicas: 2,1   Isr: 2,1
+        Topic: topic-yandex1    Partition: 2    Leader: 1       Replicas: 1,2   Isr: 1,2
